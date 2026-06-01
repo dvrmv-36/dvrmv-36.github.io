@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Тест по C#</title>
+    <style>
+        body { font-family: Arial; margin: 20px; background: #f0f0f0; }
+        .question { background: white; margin: 15px 0; padding: 15px; border-radius: 10px; }
+        .correct { background: #c8e6c9; }
+        .wrong { background: #ffcdd2; }
+        button { background: #4CAF50; color: white; padding: 10px 20px; font-size: 16px; margin: 10px; border: none; border-radius: 5px; cursor: pointer; }
+        .result { font-size: 20px; font-weight: bold; margin: 20px 0; }
+        .option { margin: 8px 0; }
+        .submit-btn { background: #2196F3; }
+        .reset-btn { background: #f44336; }
+    </style>
+</head>
+<body>
+    <h1>Тест по C# (115 вопросов)</h1>
+    <div id="test-container"></div>
+    <button class="submit-btn" onclick="checkAnswers()">Проверить ответы</button>
+    <button class="reset-btn" onclick="resetTest()">Сбросить</button>
+    <div id="result" class="result"></div>
+
+    <script>
+        const questions = [
+            { text: "1. Оператор для вывода данных на консоль?", options: ["Console.ReadLine()", "Console.Write()", "Console.Read()", "Console.WriteLine()"], correct: [1, 3], type: "checkbox" },
+            { text: "2. Оператор для ожидания нажатия клавиши в консоли?", options: ["Console.ReadLine()", "Console.WriteRead()", "Console.ReadKey()", "Console.WriteLine()"], correct: [2], type: "radio" },
+            { text: "3. Что такое переменная?", options: ["Ячейка памяти определенного типа, имеющая имя", "Ячейка памяти", "Ячейка памяти неопределенного типа, имеющая имя"], correct: [0], type: "radio" },
+            { text: "4. Правило записи значения в переменную?", options: ["Куда == Что", "Куда = Что", "Что = Куда", "Что == Куда", "Что := Куда"], correct: [1], type: "radio" },
+            { text: "5. Объявить и записать целое число 5 в переменную?", options: ["int n ==5;", "int n = 5;", "double n = 5;", "bool n <= 5;"], correct: [1], type: "radio" },
+            { text: "6. Оператор для ввода строки с консоли?", options: ["Console.Write()", "Console.ReadLine()", "Console.WriteLine()", "Console.ReadKey()"], correct: [1], type: "radio" },
+            { text: "7. Тип данных при считывании с консоли?", options: ["string", "bool", "char", "int", "double"], correct: [0], type: "radio" },
+            { text: "8. Преобразование строки в целое число?", options: ["Convert.ToDouble()", "Convert.ToBoolean()", "Convert.ToInt32()", "Convert.ToString()"], correct: [2], type: "radio" },
+            { text: "9. Значение result (num1=15, num1+=6, num2=-num1, result=-num1-2*num2)?", options: ["63", "-63", "21", "-21"], correct: [2], type: "radio" },
+            { text: "10. Значение operand (1905 / 100, (1905%100)*10, +19)?", options: ["19069,5", "209", "69", "209,5"], correct: [2], type: "radio" },
+            { text: "11. Оператор округления a до b знаков?", options: ["Pow", "Round(double a, round b)", "Round(double b)", "BigMul"], correct: [1], type: "radio" },
+            { text: "12. Значение a и s (s=1,a=5, if(s>1){a+=s}else{s+=a*2})?", options: ["a=6;s=1", "a=5;s=11", "a=5;s=1", "a=6;s=11"], correct: [1], type: "radio" },
+            { text: "13. Значение resultA, resultB, resultC (a=10,b=20,c=true,d=false)?", options: ["true,true,true", "true,false,true", "false,false,true"], correct: [1], type: "radio" },
+            { text: "14. Итераций в for (int i=-25; i<=25; i++)?", options: ["51", "0", "1", "50"], correct: [0], type: "radio" },
+            { text: "15. for (int i=5; i<20; i++) выведет Hello World?", options: ["15 раз в одной строке", "15 раз на новой строке", "14 раз в одной строке", "14 раз на новой строке"], correct: [1], type: "radio" },
+            { text: "16. Задача кода: for (int i=19; i>1; i--) sum+=i?", options: ["сумма 19..2", "сумма 1..19", "сумма 19..1"], correct: [0], type: "radio" },
+            { text: "17. Что выведет: number=10; while(number<23){Write(number+'; '); number+=3;}?", options: ["10;13;16;19;21;23;", "13;16;19;21;23;", "13;16;19;21;", "10;13;16;19;22;"], correct: [3], type: "radio" },
+            { text: "18. Что выведет: number=257; while(n>0){digit=n%10; n/=10; Write(digit+'; ');}?", options: ["7;5;2;", "752", "257", "2;5;7;"], correct: [0], type: "radio" },
+            { text: "19. Что выведет: number=27, i=9, cnt=0; while(i<=number){if(i%2==0)cnt++; i++;} Write(cnt);?", options: ["9", "10", "8", "11"], correct: [0], type: "radio" },
+            { text: "20. Что выведет: number=6878; cnt=1; while(n>0){cnt++; n/=10;} Write(cnt);?", options: ["4", "10", "5", "8786"], correct: [2], type: "radio" },
+            { text: "21. Что выведет: number=3498; while(n>0){Write(n%10+' '); n/=10;}?", options: ["8943", "8 9 4 3", "4", "40"], correct: [1], type: "radio" },
+            { text: "22. Значение summa: summa=6; for(i=2;i<22;i++){if(i%5==0)break; summa+=i;}?", options: ["10", "4", "28", "15"], correct: [3], type: "radio" },
+            { text: "23. Значение i: i=0,summa=0; while(i+1<10){i+=2; summa+=i; if(summa>16)break;} Write(i);?", options: ["10", "6", "8", "24"], correct: [2], type: "radio" },
+            { text: "24. user.Length для 'Serg Sorokin'?", options: ["12", "11", "Serg Sorokin", "Ошибка"], correct: [0], type: "radio" },
+            { text: "25. user.Substring(5,7) для 'Serg Sorokin'?", options: ["Sorokin", "rokin", " Sorokin", "oroki"], correct: [0], type: "radio" },
+            { text: "26. string user = 'Serg Sorokin' - 'Sorokin';?", options: ["Serg", "ошибка компиляции", "Serg ", "Sorokin"], correct: [1], type: "radio" },
+            { text: "27. Индекс начала массива?", options: ["1", "0", "100", "-1"], correct: [1], type: "radio" },
+            { text: "28. Индекс последнего элемента из n?", options: ["n-1", "0", "n-1", "n"], correct: [2], type: "radio" },
+            { text: "29. Правильное объявление двумерного массива?", options: ["int[,] a = new int[,];", "double[14,17] d = new double[,];", "double[,] t = new double[2,7];", "int[,] a = new double[10,10];"], correct: [2], type: "radio" },
+            { text: "30. Положение элемента в двумерном массиве определяется?", options: ["номером строки", "номером столбца", "номерами строки и столбца", "порядковым номером"], correct: [2], type: "radio" },
+            { text: "31. Условие главной диагонали?", options: ["i>j", "i!=j", "i=j", "i==j"], correct: [3], type: "radio" },
+            { text: "32. Тип возврата метода: static char ReturnSymbol(...)?", options: ["int", "double", "char", "void"], correct: [2], type: "radio" },
+            { text: "33. Корректно объявлен метод?", options: ["static int void ToInt(string v)", "static int Summa(int a, b)", "static bool IsHaveSymbol(string t, char s)", "static int Difference(a, b)"], correct: [2], type: "radio" },
+            { text: "34. Что делает Array.FindIndex()?", options: ["ищет индекс элемента", "ищет элемент по индексу", "выводит элементы до индекса", "выводит элементы с индекса"], correct: [0], type: "radio" },
+            { text: "35. Кодировка UTF-8 позволяет использовать?", options: ["только UNICODE", "только ASCII", "только англ+цифры", "цветные эмодзи"], correct: [0], type: "radio" },
+            { text: "36. Ошибка при длине строки = null?", options: ["0", "ошибка выполнения", "-1", "не запустится"], correct: [1], type: "radio" },
+            { text: "37. ToString() для числа?", options: ["i.ToString()", "i.ToStr()", "(string)i", "'i'"], correct: [0], type: "radio" },
+            { text: "38. Свойство количества измерений массива?", options: ["Rank", "Reverse()", "BinarySearch()", "Length"], correct: [0], type: "radio" },
+            { text: "39. Ошибка при неверных индексах?", options: ["IndexOutOfRangeException", "FatalErrorException", "NotImplementedException", "DivideByZeroException"], correct: [0], type: "radio" },
+            { text: "40. Исключение при делении на ноль?", options: ["ObjectDisposedException", "InvalidOperationException", "DivideByZeroException", "FormatException"], correct: [2], type: "radio" },
+            { text: "41. Для чего TryParse()?", options: ["попытка преобразовать", "преобразовать", "проверить равенство", "целая часть"], correct: [0], type: "radio" },
+            { text: "42. Результат TryParse()?", options: ["true/false", "0/1", "-1/1", "Да/Нет"], correct: [0], type: "radio" },
+            { text: "43. Типы для TryParse()?", options: ["все примитивные", "только целые", "только строки", "сложные типы"], correct: [0], type: "radio" },
+            { text: "44. try/catch отлавливает?", options: ["все ошибки", "только специфические", "только ошибки выполнения", "ошибки преобразования"], correct: [0], type: "radio" },
+            { text: "45. Что такое метод?", options: ["подпрограмма", "объект", "последовательность в try-catch", "метод программирования"], correct: [0], type: "radio" },
+            { text: "46. Обязательные элементы метода?", options: ["мод., тип, имя, параметры", "мод., тип, имя", "тип, имя", "мод., имя"], correct: [1], type: "radio" },
+            { text: "47. Значение void?", options: ["возвращает void", "ничего не возвращает", "модификатор", "параметр"], correct: [1], type: "radio" },
+            { text: "48. return в методах?", options: ["выходит из метода", "возвращает результат", "оба варианта", "запускает алгоритм обратно"], correct: [2], type: "radio" },
+            { text: "49. Сколько параметров у метода?", options: ["до 10", "только 1", "не может", "любое количество"], correct: [3], type: "radio" },
+            { text: "50. Может ли метод вызывать другой метод?", options: ["нет", "да", "только в одном файле", "не более одного"], correct: [1], type: "radio" }
+        ];
+
+        function buildTest() {
+            const container = document.getElementById('test-container');
+            container.innerHTML = '';
+            questions.forEach((q, idx) => {
+                const div = document.createElement('div');
+                div.className = 'question';
+                div.innerHTML = `<strong>${q.text}</strong><br>`;
+                q.options.forEach((opt, optIdx) => {
+                    const inputType = q.type;
+                    const name = `q${idx}`;
+                    div.innerHTML += `
+                        <label class="option">
+                            <input type="${inputType}" name="${name}" value="${optIdx}">
+                            ${opt}
+                        </label><br>
+                    `;
+                });
+                container.appendChild(div);
+            });
+        }
+
+        function checkAnswers() {
+            let score = 0;
+            for (let i = 0; i < questions.length; i++) {
+                const q = questions[i];
+                const selected = document.querySelectorAll(`input[name="q${i}"]:checked`);
+                const selectedValues = Array.from(selected).map(s => parseInt(s.value));
+                const isCorrect = selectedValues.length === q.correct.length && 
+                                 q.correct.every(c => selectedValues.includes(c));
+                if (isCorrect) score++;
+                const questionDiv = document.querySelectorAll('.question')[i];
+                if (isCorrect) questionDiv.classList.add('correct');
+                else questionDiv.classList.add('wrong');
+            }
+            document.getElementById('result').innerHTML = `Результат: ${score} из ${questions.length} (${Math.round(score/questions.length*100)}%)`;
+        }
+
+        function resetTest() {
+            document.querySelectorAll('input:checked').forEach(i => i.checked = false);
+            document.querySelectorAll('.question').forEach(q => q.classList.remove('correct', 'wrong'));
+            document.getElementById('result').innerHTML = '';
+        }
+
+        buildTest();
+    </script>
+</body>
+</html>
