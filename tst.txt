@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Тест по C# (117 вопросов)</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background: #f0f0f0; }
+        h1 { text-align: center; }
+        .question { background: white; margin: 15px 0; padding: 15px; border-radius: 10px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+        .correct { background: #c8e6c9; }
+        .wrong { background: #ffcdd2; }
+        button { background: #4CAF50; color: white; padding: 10px 20px; font-size: 16px; margin: 10px; border: none; border-radius: 5px; cursor: pointer; }
+        button:hover { opacity: 0.8; }
+        .result { font-size: 24px; font-weight: bold; margin: 20px 0; text-align: center; }
+        .option { display: block; margin: 8px 0; }
+        .submit-btn { background: #2196F3; }
+        .reset-btn { background: #f44336; }
+        .score { background: #4CAF50; }
+    </style>
+</head>
+<body>
+    <h1>📚 Тест по C# (117 вопросов)</h1>
+    <div id="test-container"></div>
+    <div style="text-align: center;">
+        <button class="submit-btn" onclick="checkAnswers()">✅ Проверить ответы</button>
+        <button class="reset-btn" onclick="resetTest()">🔄 Сбросить</button>
+    </div>
+    <div id="result" class="result"></div>
+
+    <script>
+        const questions = [
+            // Вопросы 1-10: Основы ввода/вывода и переменные
+            { text: "1. Какой оператор используется для вывода данных на консоль? (несколько ответов)", options: ["Console.ReadLine()", "Console.Write()", "Console.Read()", "Console.WriteLine()"], correct: [1,3], type: "checkbox" },
+            { text: "2. Какой оператор используется для ожидания нажатия клавиши в консоли?", options: ["Console.ReadLine()", "Console.WriteRead()", "Console.ReadKey()", "Console.WriteLine()"], correct: [2], type: "radio" },
+            { text: "3. Вывести на одной строке числа 5, 11, 1025 через пробел. (несколько ответов)", options: ["Console.Write(5 \" 11 1025\");", "Console.Write(\"5 11 \" 1025);", "Console.WriteLine(5 \" \" 11 1025);", "Console.WriteLine(\"5 11 1025\");", "Console.Write(\"5 11 1025\");", "Console.Write(5 \"11 1024\");"], correct: [3,4], type: "checkbox" },
+            { text: "4. Что такое переменная?", options: ["Ячейка памяти определенного типа, имеющая имя", "Ячейка памяти", "Ячейка памяти неопределенного типа, имеющая имя"], correct: [0], type: "radio" },
+            { text: "5. Чтобы записать в переменную значение, нужно воспользоваться правилом:", options: ["Куда == Что", "Куда = Что", "Что = Куда", "Что == Куда", "Что := Куда"], correct: [1], type: "radio" },
+            { text: "6. Как объявить и записать целое число 5 в переменную?", options: ["int n ==5;", "int n = 5;", "double n = 5;", "bool n <= 5;"], correct: [1], type: "radio" },
+            { text: "7. Какой оператор используется для ввода строки с консоли?", options: ["Console.Write()", "Console.ReadLine()", "Console.WriteLine()", "Console.ReadKey()"], correct: [1], type: "radio" },
+            { text: "8. Все данные, которые считываются с консоли, какой имеют тип данных?", options: ["string", "bool", "char", "int", "double"], correct: [0], type: "radio" },
+            { text: "9. Как перевести переменную строкового типа \"myString\" в целый числовой тип?", options: ["Convert.ToDouble(myString)", "Convert.ToBoolean(myString)", "Convert.ToInt32(myString)", "Convert.ToString(myString)"], correct: [2], type: "radio" },
+            { text: "10. Определите значение переменной result после выполнения: int num1=15; num1=num1+6; int num2=-num1; int result=-num1-2*num2;", options: ["63", "-63", "21", "-21"], correct: [2], type: "radio" },
+            // 11-20
+            { text: "11. Определите значение operand: int operand=1905; int y=operand/100; operand=(operand%100)*10; operand=operand+y;", options: ["19069,5", "209", "69", "209,5"], correct: [2], type: "radio" },
+            { text: "12. Выберите оператор, который возвращает число a, округленное до b знаков после запятой:", options: ["Pow(double a, double b)", "Round(double a, round b)", "Round(double b)", "BigMul(int a, int b)"], correct: [1], type: "radio" },
+            { text: "13. Значение a и s: int s=1; int a=5; if(s>1){a=a+s;} else{s=s+a*2;}", options: ["a=6;s=1", "a=5;s=11", "a=5;s=1", "a=6;s=11"], correct: [1], type: "radio" },
+            { text: "14. Найдите resultA, resultB, resultC: int a=10,b=20; bool c=true,d=false; resultA=(a>5)&&(b>5)&&(a<20)&&(b<30); resultB=!(a<15)||!(b<30); resultC=c||d&&(b==20);", options: ["true,true,true", "true,false,true", "false,false,true"], correct: [1], type: "radio" },
+            { text: "15. Сколько итераций цикла? for(int i=-25; i<=25; i++)", options: ["51", "0", "1", "50"], correct: [0], type: "radio" },
+            { text: "16. Сколько раз и как сработает: for(int i=5; i<20; i++) Console.WriteLine(\"Hello World!\");", options: ["15 раз в одной строке", "15 раз, каждый раз на новой строке", "14 раз в одной строке", "14 раз, каждый раз на новой строке"], correct: [1], type: "radio" },
+            { text: "17. Какую задачу решает код? int sum=0; for(int i=19; i>1; i--) sum=sum+i;", options: ["сумма чисел от 19 до 2", "сумма чисел от 1 до 19", "сумма чисел от 19 до 1"], correct: [0], type: "radio" },
+            { text: "18. Какую задачу решает код? for(i=1;i<=n;i++) if(i%2==0 && i%5!=0) count++;", options: ["количество нечетных не кратных 5", "количество четных кратных 5", "количество нечетных не кратных 5", "количество четных не кратных 5"], correct: [3], type: "radio" },
+            { text: "19. Что выведет? int number=10; while(number<23){Console.Write(number+\"; \"); number+=3;}", options: ["10;13;16;19;21;23;", "13;16;19;21;23;", "13;16;19;21;", "10;13;16;19;22;"], correct: [3], type: "radio" },
+            { text: "20. Что выведет? int number=257; while(number>0){digit=number%10; number/=10; Console.Write(digit+\"; \");}", options: ["7;5;2;", "752", "257", "2;5;7;"], correct: [0], type: "radio" },
+            // 21-30
+            { text: "21. Что выведет? int number=27,i=9,cnt=0; while(i<=number){if(i%2==0)cnt++; i++;} Console.WriteLine(cnt);", options: ["9", "10", "8", "11"], correct: [0], type: "radio" },
+            { text: "22. Что выведет? int p=1,i=2,n; while(i<=n){p=p*i; i++;} WriteLine(p);", options: ["произведение от 2 до n", "произведение от 2 до n с шагом 2", "произведение от n до 2", "произведение от n до 2 с шагом 2"], correct: [0], type: "radio" },
+            { text: "23. Что выведет? int number=6878,cnt=1; while(number>0){cnt++; number/=10;} WriteLine(cnt);", options: ["4", "10", "5", "8786"], correct: [2], type: "radio" },
+            { text: "24. Что выведет? int number=3498; while(number>0){Console.Write(number%10+\" \"); number/=10;}", options: ["8943", "8 9 4 3", "4", "40"], correct: [1], type: "radio" },
+            { text: "25. Значение summa: int summa=6; for(int i=2;i<22;i++){if(i%5==0)break; summa+=i;}", options: ["10", "4", "28", "15"], correct: [3], type: "radio" },
+            { text: "26. Значение summa: int summa=0,divider=10; for(int i=10;i>1;i--){if(divider%i==0)continue; summa+=i;}", options: ["37", "42", "40", "35"], correct: [0], type: "radio" },
+            { text: "27. Значение i: int i=0,summa=0; while(i+1<10){i+=2; summa+=i; if(summa>16)break;}", options: ["10", "6", "8", "24"], correct: [2], type: "radio" },
+            { text: "28. Что выведет? string user=\"Serg Sorokin\"; Console.WriteLine(user.Length);", options: ["12", "11", "Serg Sorokin", "Ошибка"], correct: [0], type: "radio" },
+            { text: "29. Что выведет? string user=\"Serg Sorokin\"; Console.WriteLine(user.Substring(5,7));", options: ["Sorokin", "rokin", " Sorokin", "oroki"], correct: [0], type: "radio" },
+            { text: "30. Что выведет? string user=\"Serg Sorokin\"-\"Sorokin\";", options: ["Serg", "ошибка компиляции", "Serg ", "Sorokin"], correct: [1], type: "radio" },
+            // 31-40
+            { text: "31. С какого индекса начинается нумерация массива?", options: ["1", "0", "100", "-1"], correct: [1], type: "radio" },
+            { text: "32. Дан массив из n элементов. Какой индекс у последнего элемента?", options: ["n-1", "0", "n-1", "n"], correct: [2], type: "radio" },
+            { text: "33. Укажите правильное объявление двумерного массива:", options: ["int[,] a=new int[,];", "double[14,17] d=new double[,];", "double[,] t=new double[2,7];", "int[,] a=new double[10,10];"], correct: [2], type: "radio" },
+            { text: "34. Положение элемента двумерного массива определяется:", options: ["номером строки", "номером столбца", "номерами строки и столбца", "порядковым номером"], correct: [2], type: "radio" },
+            { text: "35. Условие принадлежности элемента главной диагонали:", options: ["i>j", "i!=j", "i=j", "i==j"], correct: [3], type: "radio" },
+            { text: "36. Тип возвращаемого значения: static char ReturnSymbol(string value, int pos, double divider)", options: ["int", "double", "char", "void"], correct: [2], type: "radio" },
+            { text: "37. Какой метод объявлен корректно?", options: ["static int void ToInt(string v)", "static int Summa(int a, b)", "static bool IsHaveSymbol(string t, char s)", "static int Difference(a,b)"], correct: [2], type: "radio" },
+            { text: "38. Что делает метод Array.FindIndex()?", options: ["ищет индекс элемента", "ищет элемент по индексу", "выводит элементы до индекса", "выводит элементы с индекса"], correct: [0], type: "radio" },
+            { text: "39. Какие символы можно использовать в UTF-8?", options: ["любые символы UNICODE", "только ASCII", "только англ+цифры", "цветные эмодзи"], correct: [0], type: "radio" },
+            { text: "40. Что будет при попытке узнать длину строки = null?", options: ["0", "ошибка выполнения", "-1", "не запустится"], correct: [1], type: "radio" },
+            // 41-50
+            { text: "41. Метод для получения текстового представления числа?", options: ["i.ToString()", "i.ToStr()", "(string)i", "\"i\""], correct: [0], type: "radio" },
+            { text: "42. Свойство количества измерений массива?", options: ["Rank", "Reverse()", "BinarySearch()", "Length"], correct: [0], type: "radio" },
+            { text: "43. Ошибка при неверных индексах в массиве?", options: ["IndexOutOfRangeException", "FatalErrorException", "NotImplementedException", "DivideByZeroException"], correct: [0], type: "radio" },
+            { text: "44. Исключение при делении на ноль?", options: ["ObjectDisposedException", "InvalidOperationException", "DivideByZeroException", "FormatException"], correct: [2], type: "radio" },
+            { text: "45. Для чего используется TryParse()?", options: ["попытка преобразовать тип", "преобразовать тип", "проверить равенство", "выделить целую часть"], correct: [0], type: "radio" },
+            { text: "46. Что возвращает TryParse()?", options: ["true/false", "0/1", "-1/1", "Да/Нет"], correct: [0], type: "radio" },
+            { text: "47. Какие типы поддерживает TryParse()?", options: ["все примитивные", "только целые", "только строки", "сложные типы"], correct: [0], type: "radio" },
+            { text: "48. Что отлавливает try/catch?", options: ["все ошибки", "только специфические", "только ошибки выполнения", "ошибки преобразования"], correct: [0], type: "radio" },
+            { text: "49. Что такое метод в C#?", options: ["подпрограмма", "объект", "последовательность в try-catch", "метод программирования"], correct: [0], type: "radio" },
+            { text: "50. Обязательные элементы метода?", options: ["мод.,тип,имя,параметры", "мод.,тип,имя", "тип,имя", "мод.,имя"], correct: [1], type: "radio" },
+            // 51-60
+            { text: "51. Значение ключевого слова void?", options: ["возвращает void", "ничего не возвращает", "модификатор", "параметр"], correct: [1], type: "radio" },
+            { text: "52. Назначение return в методах? (несколько)", options: ["досрочно выходит", "возвращает результат", "оба варианта", "запускает алгоритм обратно"], correct: [2], type: "radio" },
+            { text: "53. Сколько параметров может принимать метод?", options: ["до 10", "только 1", "не может", "любое количество"], correct: [3], type: "radio" },
+            { text: "54. Может ли метод вызывать другой метод?", options: ["нет", "да", "только в одном файле", "не более одного"], correct: [1], type: "radio" },
+            { text: "55. Отличие функции от процедуры?", options: ["процедура возвращает, функция нет", "функция возвращает, процедура нет", "функция без параметров", "функция с void"], correct: [1], type: "radio" },
+            { text: "56. Передача параметров по значению:", options: ["создается копия, изменения не влияют", "изменения влияют на внешнюю", "только по ссылке", "нельзя передавать"], correct: [0], type: "radio" },
+            { text: "57. Как передать параметр по ссылке? (несколько)", options: ["out", "ref", "передача объекта", "только по значению"], correct: [0,1,2], type: "checkbox" },
+            { text: "58. Отличие ref от out? (несколько)", options: ["ref по ссылке, out для вычисления", "ref требует инициализации", "out не требует инициализации до вызова", "ref и out не используются"], correct: [0,1,2], type: "checkbox" },
+            { text: "59. Условие использования out:", options: ["переменная должна быть объявлена", "переменная должна иметь значение", "переменную не объявлять", "out не требует инициализации до вызова"], correct: [0,3], type: "checkbox" },
+            { text: "60. Что такое Windows Forms?", options: ["браузерное приложение", "приложение для ПК", "веб-приложение", "консольное приложение"], correct: [1], type: "radio" },
+            // 61-70
+            { text: "61. Что в файле Form1.Designer.cs?", options: ["настройки пользователя", "настройки проекта", "определение компонентов формы", "класс формы"], correct: [2], type: "radio" },
+            { text: "62. Назначение Program.cs в Windows Forms?", options: ["настройки проекта", "стартовый класс", "класс формы", "настройки пользователя"], correct: [1], type: "radio" },
+            { text: "63. Свойство положения формы при появлении?", options: ["Enabled", "StartPosition", "TopMost", "MaximizeBox"], correct: [1], type: "radio" },
+            { text: "64. Свойство расположения формы относительно левого верхнего угла?", options: ["StartPosition", "Location", "Opacity", "WindowState"], correct: [1], type: "radio" },
+            { text: "65. Свойство, доступна ли кнопка максимизации?", options: ["Icon", "MaximizeBox", "MaximumSize", "Size"], correct: [1], type: "radio" },
+            { text: "66. Свойство начального размера формы?", options: ["TopMost", "Location", "Size", "Visible"], correct: [2], type: "radio" },
+            { text: "67. StartPosition для появления в определенном месте?", options: ["Manual", "CenterParent", "WindowsDefaultLocation", "WindowsDefaultBounds"], correct: [0], type: "radio" },
+            { text: "68. StartPosition для центра экрана?", options: ["Manual", "CenterParent", "WindowsDefaultLocation", "CenterScreen"], correct: [3], type: "radio" },
+            { text: "69. Свойство порядка обхода по Tab?", options: ["Tag", "TabIndex", "Enabled", "Ancor"], correct: [1], type: "radio" },
+            { text: "70. Как вставить элемент в ListBox на позицию 1?", options: ["InsertFirst", "Insert(1, значение)", "InsertAfter(1)", "Items[0]=значение"], correct: [1], type: "radio" },
+            // 71-80
+            { text: "71. Методы удаления из ListBox? (несколько)", options: ["Clear()", "RemoveAt(1)", "RemoveAfter(1)", "RemoveBefore(2)"], correct: [0,1], type: "checkbox" },
+            { text: "72. Какие компоненты совмещает ComboBox?", options: ["ListBox+TextBox", "ListBox+Button", "TextBox+DropDownButton", "TextBox+DropDownButton"], correct: [0], type: "radio" },
+            { text: "73. Свойство ширины выпадающего списка ComboBox?", options: ["DropDownWidth", "DropDownHeight", "DropDownStyle", "DropDown"], correct: [0], type: "radio" },
+            { text: "74. Значения DropDownStyle? (несколько)", options: ["Simple", "DropDown", "DropDownList", "Multiple"], correct: [0,1,2], type: "checkbox" },
+            { text: "75. Элемент для группировки RadioButton?", options: ["Panel", "GroupBox", "FlowLayoutPanel", "ничего"], correct: [1], type: "radio" },
+            { text: "76. Свойство расширения файла по умолчанию в OpenFileDialog?", options: ["AddExtention", "DefaultExt", "CheckFileExists", "Filter"], correct: [1], type: "radio" },
+            { text: "77. Свойства SaveFileDialog для защиты от перезаписи? (несколько)", options: ["ShowDialog()", "OverwritePromt", "CreatePromt", "InitialDirectory"], correct: [1,2], type: "checkbox" },
+            { text: "78. Назначение Connection в ADO.NET?", options: ["посредник", "устанавливает подключение", "операции с данными", "хранение данных"], correct: [1], type: "radio" },
+            { text: "79. Функция DataReader?", options: ["посредник", "считывает данные", "операции с данными", "хранение данных"], correct: [1], type: "radio" },
+            { text: "80. Роль DataAdapter?", options: ["посредник между DataSet и источником", "считывает данные", "операции с данными", "хранение данных"], correct: [0], type: "radio" },
+            // 81-90
+            { text: "81. Встроенные провайдеры ADO.NET? (несколько)", options: ["MS SQL Server", "OLE DB", "текстовые файлы", "XML"], correct: [0,1], type: "checkbox" },
+            { text: "82. Роль TableAdapters?", options: ["связь и выполнение запросов", "сохранение данных", "навигация", "источник данных"], correct: [0], type: "radio" },
+            { text: "83. Функции BindingNavigator?", options: ["навигация и управление данными", "связь с БД", "сохранение данных", "хранение данных"], correct: [0], type: "radio" },
+            { text: "84. Какие операции можно с вещественными числами? (несколько)", options: ["умножение", "сложение", "урезание"], correct: [0,1], type: "checkbox" },
+            { text: "85. Какие операции отношения для сравнения?", options: ["<,<=,>,>=,==,!=", "<,<=,>,>=,=,<>", "!!,^^,&&,||", "ничего"], correct: [0], type: "radio" },
+            { text: "86. Типы данных для целых чисел? (несколько)", options: ["int", "long", "real", "short", "byte"], correct: [0,1,3,4], type: "checkbox" },
+            { text: "87. Объявление переменной с десятичным типом? (несколько)", options: ["float x;", "decimal x;", "double x;", "ushort x;"], correct: [0,2], type: "checkbox" },
+            { text: "88. Разница между float и double?", options: ["float 8 байт, double 16", "float 4 байта, double 8", "float вещественный, double десятичный", "наоборот"], correct: [1], type: "radio" },
+            { text: "89. Значения логического типа? (несколько)", options: ["false", "true", "\"False\"", "\"True\""], correct: [0,1], type: "checkbox" },
+            { text: "90. Инкремент на 1: (несколько)", options: ["i++", "i = i+1", "++i", "i=i"], correct: [0,1,2], type: "checkbox" },
+            // 91-100
+            { text: "91. Языки .NET в Visual Studio? (несколько)", options: ["PHP", "C#", "Visual Basic", "Pascal"], correct: [1,2], type: "checkbox" },
+            { text: "92. ОС для .NET? (несколько)", options: ["Windows", "Linux", "Android", "MacOs"], correct: [0,1,3], type: "checkbox" },
+            { text: "93. Сервисы .NET для управления памятью? (несколько)", options: ["CLR", "CTS", "программист сам"], correct: [0,1], type: "checkbox" },
+            { text: "94. Способы инициализации строки? (несколько)", options: ["string s=\"Аллигатор\";", "string s=string('o',23);", "string s=\"\";", "string s=String.Empty;", "string s=null;", "string s=23;"], correct: [0,1,2,3,4], type: "checkbox" },
+            { text: "95. Пустая строка? (несколько)", options: ["string s=\"\";", "string s=String.Empty;", "string s=null;", "string s='';"], correct: [0,1], type: "checkbox" },
+            { text: "96. Основные операции со строками? (несколько)", options: ["сравнение (==, !=)", "все математические", "конкатенация (+)", "вычитание"], correct: [0,2], type: "checkbox" },
+            { text: "97. Цикл с предусловием проверяет условие?", options: ["перед выполнением", "после выполнения", "только в C#", "только while"], correct: [0], type: "radio" },
+            { text: "98. Что произойдет, если условие в while ложно с первого раза?", options: ["перейдет к следующей итерации", "бесконечный цикл", "завершит выполнение"], correct: [2], type: "radio" },
+            { text: "99. Структура for:", options: ["for(int i=0;i<10;i++)", "for(int i=0;i<=10;j++)", "for(var i=0;i<=10;i++)", "for(int i,i<10,i)"], correct: [0], type: "radio" },
+            { text: "100. Что выведет Console.WriteLine(\"I am a KING\");", options: ["Console.Writeln", "Console.WriteLine", "// коммент", "console.writeline", "Console.Writeline('...')"], correct: [1], type: "radio" },
+            // Дополнительные вопросы 101-117 из второго файла
+            { text: "101. Что делает метод Array.FindIndex()?", options: ["Осуществляет поиск индекса элемента", "Осуществляет поиск элемента по индексу", "Вывод всех элементов до индекса", "Вывод всех элементов с индекса"], correct: [0], type: "radio" },
+            { text: "102. Как получить числовой код символа? (несколько)", options: ["(int) symbol", "Convert.ToInt32(symbol)", "symbol.ToInt()", "Convert.ToChar(symbol)"], correct: [0,1], type: "checkbox" },
+            { text: "103. Какие символы в UTF-8?", options: ["Любые UNICODE", "Только ASCII", "Англ+цифры", "Цветные эмодзи"], correct: [0], type: "radio" },
+            { text: "104. Что при длине строки = null?", options: ["0", "Ошибка выполнения", "-1", "Не запустится"], correct: [1], type: "radio" },
+            { text: "105. Метод для текстового представления числа?", options: ["ToString()", "ToStr()", "(string)", "\"i\""], correct: [0], type: "radio" },
+            { text: "106. Свойство количества измерений?", options: ["Rank", "Reverse()", "BinarySearch()", "Length"], correct: [0], type: "radio" },
+            { text: "107. Ошибка при неверных индексах?", options: ["IndexOutOfRangeException", "FatalErrorException", "NotImplementedException", "DivideByZeroException"], correct: [0], type: "radio" },
+            { text: "108. Исключение при делении на ноль?", options: ["ObjectDisposedException", "InvalidOperationException", "DivideByZeroException", "FormatException"], correct: [2], type: "radio" },
+            { text: "109. Отличие ref от out? (несколько)", options: ["REF по ссылке, OUT для вычисления", "REF требует инициализации", "OUT не требует инициализации", "REF и OUT не используются"], correct: [0,1,2], type: "checkbox" },
+            { text: "110. Вставка в ListBox на позицию 1?", options: ["InsertFirst", "Insert(1, значение)", "InsertAfter(1)", "Items[0]=значение"], correct: [1], type: "radio" },
+            { text: "111. Удаление из ListBox? (несколько)", options: ["Clear()", "RemoveAt(1)", "RemoveAfter(1)", "RemoveBefore(2)"], correct: [0,1], type: "checkbox" },
+            { text: "112. Значения DropDownStyle? (несколько)", options: ["Simple", "DropDown", "DropDownList", "Multiple"], correct: [0,1,2], type: "checkbox" },
+            { text: "113. Значение operand: int operand=1905; int y=operand/100; operand=(operand%100)*10; operand=operand+y;", options: ["19069,5", "209", "69", "209,5"], correct: [2], type: "radio" },
+            { text: "114. Значение c: int a=30,b=6; a=a/2*b; if(a>b) c=a-3*b; else c=a+3*b;", options: ["72", "другое"], correct: [0], type: "radio" },
+            { text: "115. Значение c: int a=56,b=7,k=6; a=a/7-b; if(a>b) c=a-k*b; else c=a+k*b;", options: ["43", "другое"], correct: [0], type: "radio" },
+            { text: "116. Корректные вызовы Diffusion? (несколько)", options: ["Diffusion(24.85,30.1)", "Diffusion(14.4,45)", "Diffusion(18.8,17.1,19.5)", "Diffusion(14.4,\"number\")", "Diffusion(0.4)", "Difusion(26.2,0)"], correct: [0,1], type: "checkbox" },
+            { text: "117. Значение resultA,resultB,resultC?", options: ["true,true,true", "true,false,true", "false,false,true"], correct: [1], type: "radio" }
+        ];
+
+        function buildTest() {
+            const container = document.getElementById('test-container');
+            container.innerHTML = '';
+            questions.forEach((q, idx) => {
+                const div = document.createElement('div');
+                div.className = 'question';
+                div.innerHTML = `<strong>${q.text}</strong><br>`;
+                q.options.forEach((opt, optIdx) => {
+                    div.innerHTML += `
+                        <label class="option">
+                            <input type="${q.type}" name="q${idx}" value="${optIdx}">
+                            ${opt}
+                        </label><br>
+                    `;
+                });
+                container.appendChild(div);
+            });
+        }
+
+        function checkAnswers() {
+            let score = 0;
+            for (let i = 0; i < questions.length; i++) {
+                const q = questions[i];
+                const selected = document.querySelectorAll(`input[name="q${i}"]:checked`);
+                const selectedValues = Array.from(selected).map(s => parseInt(s.value));
+                const isCorrect = selectedValues.length === q.correct.length && 
+                                 q.correct.every(c => selectedValues.includes(c));
+                if (isCorrect) score++;
+                const questionDiv = document.querySelectorAll('.question')[i];
+                if (isCorrect) questionDiv.classList.add('correct');
+                else questionDiv.classList.add('wrong');
+            }
+            document.getElementById('result').innerHTML = `🎯 Результат: ${score} из ${questions.length} (${Math.round(score/questions.length*100)}%)`;
+        }
+
+        function resetTest() {
+            document.querySelectorAll('input:checked').forEach(i => i.checked = false);
+            document.querySelectorAll('.question').forEach(q => q.classList.remove('correct', 'wrong'));
+            document.getElementById('result').innerHTML = '';
+        }
+
+        buildTest();
+    </script>
+</body>
+</html>
